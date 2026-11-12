@@ -143,25 +143,25 @@ export default function PlaygroundPage() {
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 mb-8">
         <div>
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 mb-3">
             <FaTerminal className="w-3 h-3" /> JavaScript Lab Sandbox
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight">
+          <h1 className="text-3xl sm:text-4xl font-black text-neutral-900 dark:text-white tracking-tight">
             JavaScript Interactive Playground
           </h1>
-          <p className="text-sm text-neutral-400 mt-1">
+          <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1">
             Write, execute, and debug polyfills and algorithms in real time with VS Code&apos;s Monaco engine.
           </p>
         </div>
 
         {/* Snippet selector */}
-        <div className="flex items-center gap-2 bg-neutral-900 border border-neutral-800 p-1.5 rounded-xl text-xs">
-          <FaCode className="w-3.5 h-3.5 text-amber-400 ml-2" />
-          <span className="text-neutral-400 font-medium">Load Snippet:</span>
+        <div className="flex items-center gap-2 bg-white dark:bg-neutral-900 border border-neutral-200 dark:border-neutral-800 p-1.5 rounded-xl text-xs shadow-sm">
+          <FaCode className="w-3.5 h-3.5 text-amber-500 dark:text-amber-400 ml-2" />
+          <span className="text-neutral-600 dark:text-neutral-400 font-medium">Load Snippet:</span>
           <select
             value={selectedSnippet}
             onChange={(e) => setSelectedSnippet(e.target.value)}
-            className="bg-neutral-950 border border-neutral-800 text-neutral-200 rounded-lg px-2.5 py-1 text-xs focus:outline-none"
+            className="bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 rounded-lg px-2.5 py-1 text-xs focus:outline-none"
           >
             {Object.entries(PRELOADED_SNIPPETS).map(([key, val]) => (
               <option key={key} value={key}>

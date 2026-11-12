@@ -51,39 +51,39 @@ export const DsaClient: React.FC<DsaClientProps> = ({ initialProblems }) => {
   return (
     <div className="space-y-8">
       {/* Progress & Stat Bar */}
-      <div className="p-6 rounded-2xl bg-neutral-900/60 border border-neutral-800 space-y-4">
+      <div className="p-6 rounded-2xl bg-white dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 space-y-4 shadow-sm transition-colors duration-200">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-base font-bold text-white">Striver A2Z DSA Sheet Progress</h2>
-            <p className="text-xs text-neutral-400 mt-0.5">
+            <h2 className="text-base font-bold text-neutral-900 dark:text-white">Striver A2Z DSA Sheet Progress</h2>
+            <p className="text-xs text-neutral-600 dark:text-neutral-400 mt-0.5">
               Track completed problems in pure JavaScript with progressive complexity analysis.
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <span className="text-xs font-mono font-bold text-emerald-400">
+            <span className="text-xs font-mono font-bold text-emerald-600 dark:text-emerald-400">
               {totalCompleted} / {initialProblems.length} Solved ({progressPercent}%)
             </span>
           </div>
         </div>
 
         {/* Progress Bar */}
-        <div className="w-full bg-neutral-950 h-2.5 rounded-full overflow-hidden border border-neutral-800">
+        <div className="w-full bg-neutral-100 dark:bg-neutral-950 h-2.5 rounded-full overflow-hidden border border-neutral-200 dark:border-neutral-800">
           <div
-            className="bg-emerald-400 h-full rounded-full transition-all duration-300"
+            className="bg-emerald-500 dark:bg-emerald-400 h-full rounded-full transition-all duration-300"
             style={{ width: `${progressPercent}%` }}
           />
         </div>
 
         {/* Filters */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-neutral-800/80">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-3 border-t border-neutral-100 dark:border-neutral-800/80">
           <div className="relative w-full sm:w-80">
-            <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-500 w-3.5 h-3.5" />
+            <FaSearch className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 dark:text-neutral-500 w-3.5 h-3.5" />
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search Striver problems..."
-              className="w-full pl-9 pr-4 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-xs text-neutral-200 placeholder-neutral-500 focus:outline-none"
+              className="w-full pl-9 pr-4 py-2 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl text-xs text-neutral-900 dark:text-neutral-200 placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-none focus:border-neutral-400 dark:focus:border-neutral-600 transition"
             />
           </div>
 
@@ -92,8 +92,8 @@ export const DsaClient: React.FC<DsaClientProps> = ({ initialProblems }) => {
               onClick={() => setSelectedCategory('ALL')}
               className={`px-3 py-1 rounded-lg transition font-medium ${
                 selectedCategory === 'ALL'
-                  ? 'bg-emerald-400 text-neutral-950 font-bold'
-                  : 'text-neutral-400 hover:text-white bg-neutral-950'
+                  ? 'bg-emerald-500 dark:bg-emerald-400 text-white dark:text-neutral-950 font-bold shadow-sm'
+                  : 'text-neutral-600 hover:text-neutral-900 bg-neutral-100 dark:bg-neutral-950 dark:text-neutral-400 dark:hover:text-white border border-neutral-200 dark:border-transparent'
               }`}
             >
               All Topics
@@ -104,8 +104,8 @@ export const DsaClient: React.FC<DsaClientProps> = ({ initialProblems }) => {
                 onClick={() => setSelectedCategory(cat)}
                 className={`px-3 py-1 rounded-lg transition font-medium whitespace-nowrap ${
                   selectedCategory === cat
-                    ? 'bg-emerald-400 text-neutral-950 font-bold'
-                    : 'text-neutral-400 hover:text-white bg-neutral-950'
+                    ? 'bg-emerald-500 dark:bg-emerald-400 text-white dark:text-neutral-950 font-bold shadow-sm'
+                    : 'text-neutral-600 hover:text-neutral-900 bg-neutral-100 dark:bg-neutral-950 dark:text-neutral-400 dark:hover:text-white border border-neutral-200 dark:border-transparent'
                 }`}
               >
                 {cat}
@@ -116,8 +116,8 @@ export const DsaClient: React.FC<DsaClientProps> = ({ initialProblems }) => {
       </div>
 
       {/* Problems Table / List */}
-      <div className="rounded-2xl border border-neutral-800 bg-neutral-900/40 overflow-hidden shadow-xl">
-        <div className="divide-y divide-neutral-800/80">
+      <div className="rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-900/40 overflow-hidden shadow-sm dark:shadow-xl transition-colors duration-200">
+        <div className="divide-y divide-neutral-200 dark:divide-neutral-800/80">
           {filtered.length === 0 ? (
             <div className="p-12 text-center text-sm text-neutral-500">
               No matching DSA problems found.
@@ -129,7 +129,7 @@ export const DsaClient: React.FC<DsaClientProps> = ({ initialProblems }) => {
                 <div
                   key={prob.id}
                   className={`p-4 flex items-center justify-between gap-4 transition ${
-                    isDone ? 'bg-emerald-950/10' : 'hover:bg-neutral-800/40'
+                    isDone ? 'bg-emerald-50/60 dark:bg-emerald-950/10' : 'hover:bg-neutral-50 dark:hover:bg-neutral-800/40'
                   }`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
@@ -138,8 +138,8 @@ export const DsaClient: React.FC<DsaClientProps> = ({ initialProblems }) => {
                       title={isDone ? 'Mark as incomplete' : 'Mark as solved'}
                       className={`w-6 h-6 rounded-lg border flex items-center justify-center shrink-0 transition ${
                         isDone
-                          ? 'bg-emerald-500 border-emerald-400 text-neutral-950'
-                          : 'border-neutral-700 bg-neutral-950 text-transparent hover:border-neutral-500'
+                          ? 'bg-emerald-500 border-emerald-400 text-white dark:text-neutral-950 shadow-sm'
+                          : 'border-neutral-300 dark:border-neutral-700 bg-neutral-50 dark:bg-neutral-950 text-transparent hover:border-neutral-400 dark:hover:border-neutral-500'
                       }`}
                     >
                       <FaCheck className="w-3 h-3 stroke-[3]" />
@@ -149,15 +149,15 @@ export const DsaClient: React.FC<DsaClientProps> = ({ initialProblems }) => {
                       <div className="flex items-center gap-2">
                         <Link
                           href={`/dsa/${prob.slug}`}
-                          className={`text-sm font-semibold truncate hover:text-amber-400 transition ${
-                            isDone ? 'text-neutral-400 line-through' : 'text-neutral-100'
+                          className={`text-sm font-semibold truncate hover:text-amber-600 dark:hover:text-amber-400 transition ${
+                            isDone ? 'text-neutral-400 line-through' : 'text-neutral-900 dark:text-neutral-100'
                           }`}
                         >
                           {prob.title}
                         </Link>
                       </div>
                       <div className="flex items-center gap-2 text-[11px] text-neutral-500 font-mono mt-0.5">
-                        <span className="text-emerald-400/90">{prob.category}</span>
+                        <span className="text-emerald-600 dark:text-emerald-400/90 font-medium">{prob.category}</span>
                         {prob.subCategory && (
                           <>
                             <span>/</span>
@@ -171,7 +171,7 @@ export const DsaClient: React.FC<DsaClientProps> = ({ initialProblems }) => {
                   <div className="flex items-center gap-3 shrink-0">
                     <Link
                       href={`/dsa/${prob.slug}`}
-                      className="text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition"
+                      className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:text-emerald-700 dark:hover:text-emerald-300 transition"
                     >
                       View Solution →
                     </Link>

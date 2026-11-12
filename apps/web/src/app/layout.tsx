@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
+import { ThemeProvider } from '@/components/ThemeProvider';
 import {
   getMasterbookChapters,
   getProblems,
@@ -68,13 +69,34 @@ export default function RootLayout({
 
   return (
     <html lang="en" className="dark" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var saved = localStorage.getItem('theme');
+                  var isDark = saved ? saved === 'dark' : (!saved ? true : window.matchMedia('(prefers-color-scheme: dark)').matches);
+                  if (isDark) {
+                    document.documentElement.classList.add('dark');
+                  } else {
+                    document.documentElement.classList.remove('dark');
+                  }
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
+      </head>
       <body
-        className="min-h-screen flex flex-col bg-[#0d1117] text-[#e6edf3] antialiased selection:bg-amber-400 selection:text-neutral-950"
+        className="min-h-screen flex flex-col bg-slate-50 dark:bg-[#0d1117] text-neutral-900 dark:text-[#e6edf3] antialiased selection:bg-amber-400 selection:text-neutral-950 transition-colors duration-200"
         suppressHydrationWarning
       >
-        <Navbar searchItems={searchItems} />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        <ThemeProvider>
+          <Navbar searchItems={searchItems} />
+          <main className="flex-1">{children}</main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

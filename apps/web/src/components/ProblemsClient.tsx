@@ -42,7 +42,7 @@ export const ProblemsClient: React.FC<ProblemsClientProps> = ({
   return (
     <div className="space-y-8">
       {/* Filters Section */}
-      <div className="p-6 rounded-2xl bg-neutral-900/60 border border-neutral-800 space-y-4">
+      <div className="p-6 rounded-2xl bg-white dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 space-y-4 shadow-sm transition-colors duration-200">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           {/* Search bar */}
           <div className="relative w-full sm:w-96">
@@ -52,20 +52,20 @@ export const ProblemsClient: React.FC<ProblemsClientProps> = ({
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search problems by name or company..."
-              className="w-full pl-9 pr-4 py-2 bg-neutral-950 border border-neutral-800 rounded-xl text-xs text-neutral-200 placeholder-neutral-500 focus:outline-none focus:border-neutral-600"
+              className="w-full pl-9 pr-4 py-2 bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 rounded-xl text-xs text-neutral-900 dark:text-neutral-200 placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-none focus:border-neutral-400 dark:focus:border-neutral-600 transition"
             />
           </div>
 
           {/* Level Tabs */}
-          <div className="flex items-center gap-1.5 self-start sm:self-auto bg-neutral-950 p-1 rounded-xl border border-neutral-800 text-xs">
+          <div className="flex items-center gap-1.5 self-start sm:self-auto bg-neutral-100 dark:bg-neutral-950 p-1 rounded-xl border border-neutral-200 dark:border-neutral-800 text-xs">
             {levels.map((lvl) => (
               <button
                 key={lvl}
                 onClick={() => setSelectedLevel(lvl)}
                 className={`px-3 py-1 rounded-lg font-medium transition ${
                   selectedLevel === lvl
-                    ? 'bg-amber-400 text-neutral-950 font-bold'
-                    : 'text-neutral-400 hover:text-neutral-200'
+                    ? 'bg-amber-400 text-neutral-950 font-bold shadow-sm'
+                    : 'text-neutral-600 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-neutral-200'
                 }`}
               >
                 {lvl}
@@ -75,14 +75,14 @@ export const ProblemsClient: React.FC<ProblemsClientProps> = ({
         </div>
 
         {/* Company & Category Selectors */}
-        <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-neutral-800/80 text-xs">
-          <div className="flex items-center gap-2 text-neutral-400">
-            <FaBuilding className="w-3.5 h-3.5 text-orange-400" />
+        <div className="flex flex-wrap items-center gap-3 pt-3 border-t border-neutral-100 dark:border-neutral-800/80 text-xs">
+          <div className="flex items-center gap-2 text-neutral-600 dark:text-neutral-400">
+            <FaBuilding className="w-3.5 h-3.5 text-orange-500 dark:text-orange-400" />
             <span className="font-semibold">Company:</span>
             <select
               value={selectedCompany}
               onChange={(e) => setSelectedCompany(e.target.value)}
-              className="bg-neutral-950 border border-neutral-800 text-neutral-200 rounded-lg px-2.5 py-1 text-xs focus:outline-none"
+              className="bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 rounded-lg px-2.5 py-1 text-xs focus:outline-none"
             >
               <option value="ALL">All Companies</option>
               {allCompanies.map((c) => (
@@ -93,13 +93,13 @@ export const ProblemsClient: React.FC<ProblemsClientProps> = ({
             </select>
           </div>
 
-          <div className="flex items-center gap-2 text-neutral-400 ml-auto sm:ml-4">
-            <FaFilter className="w-3.5 h-3.5 text-blue-400" />
+          <div className="flex items-center gap-2 text-neutral-600 dark:text-neutral-400 ml-auto sm:ml-4">
+            <FaFilter className="w-3.5 h-3.5 text-blue-500 dark:text-blue-400" />
             <span className="font-semibold">Category:</span>
             <select
               value={selectedCategory}
               onChange={(e) => setSelectedCategory(e.target.value)}
-              className="bg-neutral-950 border border-neutral-800 text-neutral-200 rounded-lg px-2.5 py-1 text-xs focus:outline-none"
+              className="bg-neutral-50 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800 text-neutral-800 dark:text-neutral-200 rounded-lg px-2.5 py-1 text-xs focus:outline-none"
             >
               <option value="ALL">All Categories</option>
               {allCategories.map((cat) => (
@@ -111,7 +111,7 @@ export const ProblemsClient: React.FC<ProblemsClientProps> = ({
           </div>
 
           <div className="text-neutral-500 font-mono text-xs ml-auto">
-            Showing <span className="text-amber-400 font-bold">{filtered.length}</span> of {initialProblems.length}
+            Showing <span className="text-amber-600 dark:text-amber-400 font-bold">{filtered.length}</span> of {initialProblems.length}
           </div>
         </div>
       </div>
@@ -119,36 +119,36 @@ export const ProblemsClient: React.FC<ProblemsClientProps> = ({
       {/* Problems Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {filtered.length === 0 ? (
-          <div className="col-span-full p-12 text-center text-sm text-neutral-500 rounded-2xl border border-neutral-800 bg-neutral-900/20">
+          <div className="col-span-full p-12 text-center text-sm text-neutral-500 rounded-2xl border border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900/20">
             No problems found matching your selected filters.
           </div>
         ) : (
           filtered.map((prob) => (
             <div
               key={prob.id}
-              className="p-6 rounded-2xl bg-neutral-900/60 border border-neutral-800 hover:border-neutral-700 transition flex flex-col justify-between"
+              className="p-6 rounded-2xl bg-white dark:bg-neutral-900/60 border border-neutral-200 dark:border-neutral-800 hover:border-neutral-300 dark:hover:border-neutral-700 shadow-sm transition flex flex-col justify-between"
             >
               <div>
                 <div className="flex flex-wrap items-center gap-2 mb-3">
-                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-neutral-800 text-neutral-300 border border-neutral-700">
+                  <span className="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-neutral-100 text-neutral-700 border border-neutral-200 dark:bg-neutral-800 dark:text-neutral-300 dark:border-neutral-700">
                     {prob.level}
                   </span>
                   {prob.companies.map((c) => (
                     <CompanyBadge key={c} company={c} />
                   ))}
-                  <span className="text-[10px] text-neutral-400 ml-auto font-mono">
+                  <span className="text-[10px] text-neutral-500 dark:text-neutral-400 ml-auto font-mono">
                     {prob.category}
                   </span>
                 </div>
 
-                <h3 className="font-bold text-neutral-100 text-base mb-2">
-                  <Link href={`/problems/${prob.slug}`} className="hover:text-amber-400 transition">
+                <h3 className="font-bold text-neutral-900 dark:text-neutral-100 text-base mb-2">
+                  <Link href={`/problems/${prob.slug}`} className="hover:text-amber-600 dark:hover:text-amber-400 transition">
                     {prob.title}
                   </Link>
                 </h3>
 
                 {prob.description ? (
-                  <p className="text-xs text-neutral-400 line-clamp-3 leading-relaxed">
+                  <p className="text-xs text-neutral-600 dark:text-neutral-400 line-clamp-3 leading-relaxed">
                     {prob.description}
                   </p>
                 ) : (
@@ -158,10 +158,10 @@ export const ProblemsClient: React.FC<ProblemsClientProps> = ({
                 )}
               </div>
 
-              <div className="mt-6 pt-4 border-t border-neutral-800/80 flex items-center justify-between">
+              <div className="mt-6 pt-4 border-t border-neutral-100 dark:border-neutral-800/80 flex items-center justify-between">
                 <Link
                   href={`/problems/${prob.slug}`}
-                  className="text-xs font-semibold text-amber-400 hover:text-amber-300 transition flex items-center gap-1"
+                  className="text-xs font-semibold text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 transition flex items-center gap-1"
                 >
                   Solve & Run →
                 </Link>
