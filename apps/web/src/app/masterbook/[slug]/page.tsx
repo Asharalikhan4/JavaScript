@@ -53,12 +53,12 @@ export default function MasterbookChapterPage({ params }: PageProps) {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="flex gap-8">
         {/* Left Sidebar (javascript.info Chapter Navigation) */}
-        <aside className="hidden lg:block w-72 shrink-0 border-r border-neutral-800 pr-6 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-neutral-800">
-            <span className="text-xs font-bold uppercase tracking-wider text-neutral-400">
+        <aside className="hidden lg:block w-72 shrink-0 border-r border-neutral-200 dark:border-neutral-800 pr-6 space-y-4">
+          <div className="flex items-center justify-between pb-3 border-b border-neutral-200 dark:border-neutral-800">
+            <span className="text-xs font-bold uppercase tracking-wider text-neutral-500 dark:text-neutral-400">
               Chapters ({allChapters.length})
             </span>
-            <Link href="/masterbook" className="text-xs text-amber-400 hover:underline">
+            <Link href="/masterbook" className="text-xs text-amber-600 dark:text-amber-400 hover:underline">
               All Chapters
             </Link>
           </div>
@@ -71,11 +71,11 @@ export default function MasterbookChapterPage({ params }: PageProps) {
                   href={`/masterbook/${c.slug}`}
                   className={`flex items-start gap-2.5 p-2 rounded-lg text-xs transition ${
                     isActive
-                      ? 'bg-neutral-800 text-amber-300 font-semibold border-l-2 border-amber-400'
-                      : 'text-neutral-400 hover:text-neutral-200 hover:bg-neutral-900'
+                      ? 'bg-amber-100 text-amber-900 font-semibold border-l-2 border-amber-500 dark:bg-neutral-800 dark:text-amber-300 dark:border-amber-400'
+                      : 'text-neutral-600 hover:text-neutral-900 hover:bg-neutral-100 dark:text-neutral-400 dark:hover:text-neutral-200 dark:hover:bg-neutral-900'
                   }`}
                 >
-                  <span className="font-mono text-[10px] text-neutral-500 shrink-0 mt-0.5">
+                  <span className="font-mono text-[10px] text-neutral-400 dark:text-neutral-500 shrink-0 mt-0.5">
                     {c.order}.
                   </span>
                   <span className="line-clamp-2">{c.title}</span>
@@ -88,52 +88,52 @@ export default function MasterbookChapterPage({ params }: PageProps) {
         {/* Main Reading Content */}
         <article className="flex-1 min-w-0 max-w-4xl">
           {/* Breadcrumbs & Header Controls */}
-          <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-neutral-800">
-            <div className="flex items-center gap-2 text-xs text-neutral-400">
-              <Link href="/masterbook" className="hover:text-neutral-200">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-neutral-200 dark:border-neutral-800">
+            <div className="flex items-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
+              <Link href="/masterbook" className="hover:text-neutral-900 dark:hover:text-neutral-200">
                 Masterbook
               </Link>
               <span>/</span>
-              <span className="text-amber-400 font-medium">Chapter {chapter.order}</span>
+              <span className="text-amber-600 dark:text-amber-400 font-medium">Chapter {chapter.order}</span>
               <span>•</span>
               <span className="flex items-center gap-1 font-mono">
-                <FaClock className="w-3 h-3 text-neutral-500" /> {readTime} min read
+                <FaClock className="w-3 h-3 text-neutral-400 dark:text-neutral-500" /> {readTime} min read
               </span>
             </div>
             <GitHubSourceLink url={chapter.githubUrl} />
           </div>
 
           {/* Chapter Title */}
-          <h1 className="text-3xl sm:text-4xl font-black text-white tracking-tight mb-6">
+          <h1 className="text-3xl sm:text-4xl font-black text-neutral-900 dark:text-white tracking-tight mb-6">
             {chapter.title}
           </h1>
 
           {/* Render content */}
           {chapter.isJs ? (
             <div className="space-y-4">
-              <div className="p-4 rounded-xl bg-blue-950/40 border border-blue-900/60 text-xs text-blue-200">
+              <div className="p-4 rounded-xl bg-blue-50 border border-blue-200 text-blue-900 dark:bg-blue-950/40 dark:border-blue-900/60 text-xs dark:text-blue-200 shadow-sm">
                 💡 This chapter includes an interactive JavaScript implementation. You can edit and test it live below!
               </div>
               <MonacoRunner initialCode={chapter.content} height="520px" />
             </div>
           ) : (
             <div
-              className="prose prose-invert max-w-none text-neutral-300 text-sm sm:text-base leading-relaxed space-y-6 [&_h1]:text-2xl [&_h1]:font-bold [&_h1]:text-white [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-neutral-100 [&_h2]:mt-8 [&_h2]:mb-3 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-amber-300 [&_h3]:mt-6 [&_p]:leading-relaxed [&_code]:text-amber-300 [&_code]:bg-neutral-900 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-sm [&_pre]:p-4 [&_pre]:bg-neutral-950 [&_pre]:border [&_pre]:border-neutral-800 [&_pre]:rounded-xl [&_pre]:overflow-x-auto [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1.5"
+              className="prose max-w-none text-neutral-800 dark:text-neutral-300 text-sm sm:text-base leading-relaxed space-y-6 [&_h1]:text-2xl [&_h1]:font-bold [&_h1]:text-neutral-900 dark:[&_h1]:text-white [&_h2]:text-xl [&_h2]:font-bold [&_h2]:text-neutral-900 dark:[&_h2]:text-neutral-100 [&_h2]:mt-8 [&_h2]:mb-3 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:text-amber-700 dark:[&_h3]:text-amber-300 [&_h3]:mt-6 [&_p]:leading-relaxed [&_code]:text-amber-700 dark:[&_code]:text-amber-300 [&_code]:bg-neutral-100 dark:[&_code]:bg-neutral-900 [&_code]:px-1.5 [&_code]:py-0.5 [&_code]:rounded [&_code]:text-sm [&_pre]:p-4 [&_pre]:bg-neutral-900 dark:[&_pre]:bg-neutral-950 [&_pre]:border [&_pre]:border-neutral-200 dark:[&_pre]:border-neutral-800 [&_pre]:text-neutral-100 [&_pre]:rounded-xl [&_pre]:overflow-x-auto [&_ul]:list-disc [&_ul]:pl-5 [&_ol]:list-decimal [&_ol]:pl-5 [&_li]:my-1.5"
               dangerouslySetInnerHTML={{ __html: contentHtml }}
             />
           )}
 
           {/* Bottom Prev / Next Navigation */}
-          <div className="mt-16 pt-8 border-t border-neutral-800 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="mt-16 pt-8 border-t border-neutral-200 dark:border-neutral-800 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {prevChapter ? (
               <Link
                 href={`/masterbook/${prevChapter.slug}`}
-                className="p-4 rounded-xl border border-neutral-800 bg-neutral-900/40 hover:bg-neutral-800/60 transition group flex flex-col"
+                className="p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white hover:bg-neutral-50 dark:bg-neutral-900/40 dark:hover:bg-neutral-800/60 shadow-sm transition group flex flex-col"
               >
-                <span className="text-[11px] font-mono text-neutral-500 flex items-center gap-1 group-hover:text-amber-400">
+                <span className="text-[11px] font-mono text-neutral-500 flex items-center gap-1 group-hover:text-amber-600 dark:group-hover:text-amber-400">
                   <FaArrowLeft className="w-2.5 h-2.5" /> Previous Chapter
                 </span>
-                <span className="text-sm font-bold text-neutral-200 mt-1 line-clamp-1">
+                <span className="text-sm font-bold text-neutral-900 dark:text-neutral-200 mt-1 line-clamp-1">
                   {prevChapter.title}
                 </span>
               </Link>
@@ -142,12 +142,12 @@ export default function MasterbookChapterPage({ params }: PageProps) {
             {nextChapter ? (
               <Link
                 href={`/masterbook/${nextChapter.slug}`}
-                className="p-4 rounded-xl border border-neutral-800 bg-neutral-900/40 hover:bg-neutral-800/60 transition group flex flex-col text-right sm:items-end"
+                className="p-4 rounded-xl border border-neutral-200 dark:border-neutral-800 bg-white hover:bg-neutral-50 dark:bg-neutral-900/40 dark:hover:bg-neutral-800/60 shadow-sm transition group flex flex-col text-right sm:items-end"
               >
-                <span className="text-[11px] font-mono text-neutral-500 flex items-center gap-1 group-hover:text-amber-400">
+                <span className="text-[11px] font-mono text-neutral-500 flex items-center gap-1 group-hover:text-amber-600 dark:group-hover:text-amber-400">
                   Next Chapter <FaArrowRight className="w-2.5 h-2.5" />
                 </span>
-                <span className="text-sm font-bold text-neutral-200 mt-1 line-clamp-1">
+                <span className="text-sm font-bold text-neutral-900 dark:text-neutral-200 mt-1 line-clamp-1">
                   {nextChapter.title}
                 </span>
               </Link>

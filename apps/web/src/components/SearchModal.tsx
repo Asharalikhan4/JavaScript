@@ -79,13 +79,13 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, items
   const getIcon = (type: string) => {
     switch (type) {
       case 'masterbook':
-        return <FaBook className="w-3.5 h-3.5 text-blue-400" />;
+        return <FaBook className="w-3.5 h-3.5 text-blue-500 dark:text-blue-400" />;
       case 'problem':
-        return <FaLaptopCode className="w-3.5 h-3.5 text-orange-400" />;
+        return <FaLaptopCode className="w-3.5 h-3.5 text-orange-500 dark:text-orange-400" />;
       case 'dsa':
-        return <FaCode className="w-3.5 h-3.5 text-emerald-400" />;
+        return <FaCode className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />;
       case 'revision':
-        return <FaBolt className="w-3.5 h-3.5 text-yellow-400" />;
+        return <FaBolt className="w-3.5 h-3.5 text-amber-500 dark:text-yellow-400" />;
       default:
         return <FaSearch className="w-3.5 h-3.5 text-neutral-400" />;
     }
@@ -93,17 +93,17 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, items
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-20 px-4 bg-black/75 backdrop-blur-sm animate-fadeIn cursor-pointer"
+      className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-20 px-4 bg-black/60 dark:bg-black/75 backdrop-blur-sm animate-fadeIn cursor-pointer"
       onClick={onClose}
       aria-modal="true"
       role="dialog"
     >
       <div
-        className="w-full max-w-2xl rounded-2xl border border-neutral-700 bg-neutral-900 shadow-2xl overflow-hidden flex flex-col cursor-default"
+        className="w-full max-w-2xl rounded-2xl border border-neutral-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 shadow-2xl overflow-hidden flex flex-col cursor-default transition-colors duration-200"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Search Input Bar */}
-        <div className="flex items-center px-4 py-3.5 border-b border-neutral-800 bg-neutral-950/80">
+        <div className="flex items-center px-4 py-3.5 border-b border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950/80">
           <FaSearch className="w-4 h-4 text-neutral-400 mr-3 shrink-0" />
           <input
             type="text"
@@ -114,7 +114,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, items
             }}
             placeholder="Search concepts, polyfills, DSA, Swiggy, Uber, closures... (Cmd + K)"
             autoFocus
-            className="w-full bg-transparent text-sm text-neutral-100 placeholder-neutral-500 focus:outline-none"
+            className="w-full bg-transparent text-sm text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 dark:placeholder-neutral-500 focus:outline-none"
           />
 
           <div className="flex items-center gap-2 shrink-0 ml-2">
@@ -122,7 +122,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, items
               <button
                 onClick={() => setQuery('')}
                 title="Clear input"
-                className="text-neutral-500 hover:text-neutral-300 p-1 rounded transition"
+                className="text-neutral-400 hover:text-neutral-700 dark:text-neutral-500 dark:hover:text-neutral-300 p-1 rounded transition"
               >
                 <FaTimes className="w-3.5 h-3.5" />
               </button>
@@ -131,7 +131,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, items
             <button
               onClick={onClose}
               title="Close search modal (Esc)"
-              className="px-2 py-0.5 text-[10px] font-mono bg-neutral-800 text-neutral-400 hover:text-white hover:bg-neutral-700 rounded border border-neutral-700 transition"
+              className="px-2 py-0.5 text-[10px] font-mono bg-neutral-200 dark:bg-neutral-800 text-neutral-600 dark:text-neutral-400 hover:text-neutral-950 dark:hover:text-white hover:bg-neutral-300 dark:hover:bg-neutral-700 rounded border border-neutral-300 dark:border-neutral-700 transition"
             >
               ESC
             </button>
@@ -139,7 +139,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, items
             <button
               onClick={onClose}
               title="Close search modal"
-              className="p-1.5 rounded-lg text-neutral-400 hover:text-white hover:bg-neutral-800 transition"
+              className="p-1.5 rounded-lg text-neutral-500 hover:text-neutral-900 dark:text-neutral-400 dark:hover:text-white hover:bg-neutral-200 dark:hover:bg-neutral-800 transition"
             >
               <FaTimes className="w-4 h-4" />
             </button>
@@ -163,21 +163,21 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, items
                 }}
                 className={`flex items-center justify-between p-3 rounded-xl cursor-pointer transition ${
                   selectedIndex === idx
-                    ? 'bg-neutral-800 text-white'
-                    : 'text-neutral-300 hover:bg-neutral-800/60'
+                    ? 'bg-neutral-100 text-neutral-950 dark:bg-neutral-800 dark:text-white font-medium'
+                    : 'text-neutral-700 dark:text-neutral-300 hover:bg-neutral-50 dark:hover:bg-neutral-800/60'
                 }`}
               >
                 <div className="flex items-center gap-3">
-                  <div className="p-2 rounded-lg bg-neutral-950 border border-neutral-800">
+                  <div className="p-2 rounded-lg bg-neutral-100 dark:bg-neutral-950 border border-neutral-200 dark:border-neutral-800">
                     {getIcon(item.type)}
                   </div>
                   <div>
-                    <div className="text-xs font-semibold">{item.title}</div>
-                    <div className="text-[11px] text-neutral-400">{item.category}</div>
+                    <div className="text-xs font-semibold text-neutral-900 dark:text-neutral-100">{item.title}</div>
+                    <div className="text-[11px] text-neutral-500 dark:text-neutral-400">{item.category}</div>
                   </div>
                 </div>
                 {item.badge && (
-                  <span className="text-[10px] px-2 py-0.5 rounded font-mono bg-neutral-950 text-neutral-300 border border-neutral-800">
+                  <span className="text-[10px] px-2 py-0.5 rounded font-mono bg-neutral-100 dark:bg-neutral-950 text-neutral-600 dark:text-neutral-300 border border-neutral-200 dark:border-neutral-800">
                     {item.badge}
                   </span>
                 )}
@@ -187,7 +187,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, items
         </div>
 
         {/* Footer info */}
-        <div className="px-4 py-2 border-t border-neutral-800 bg-neutral-950 flex items-center justify-between text-[11px] text-neutral-500">
+        <div className="px-4 py-2 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 flex items-center justify-between text-[11px] text-neutral-500">
           <div>Navigate with ↑ ↓ and Enter • Click outside or ESC to close</div>
           <div>JavaScript Lab • javascript.asharlabs.stream</div>
         </div>
