@@ -189,7 +189,7 @@ export const SearchModal: React.FC<SearchModalProps> = ({ isOpen, onClose, items
         {/* Footer info */}
         <div className="px-4 py-2 border-t border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-950 flex items-center justify-between text-[11px] text-neutral-500">
           <div>Navigate with ↑ ↓ and Enter • Click outside or ESC to close</div>
-          <div>JavaScript Lab • javascript.asharlabs.stream</div>
+          {/*<div>JavaScript Lab • javascript.asharlabs.stream</div>*/}
         </div>
       </div>
     </div>

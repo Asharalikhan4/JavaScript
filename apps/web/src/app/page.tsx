@@ -31,10 +31,10 @@ export default function HomePage() {
       <section className="relative overflow-hidden pt-20 pb-16 border-b border-neutral-200 dark:border-neutral-800/80 bg-gradient-to-b from-amber-500/5 via-slate-50 to-slate-50 dark:from-[#131720] dark:via-[#0d1117] dark:to-[#0d1117] transition-colors duration-200">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-amber-500/10 via-transparent to-transparent pointer-events-none" />
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative text-center">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-amber-400/10 text-amber-600 dark:text-amber-400 border border-amber-400/20 mb-6">
+          {/*<div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-amber-400/10 text-amber-600 dark:text-amber-400 border border-amber-400/20 mb-6">
             <span className="w-2 h-2 rounded-full bg-amber-400 animate-pulse" />
             JavaScript Lab • javascript.asharlabs.stream
-          </div>
+          </div>*/}
 
           <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-neutral-900 dark:text-white max-w-4xl mx-auto leading-tight">
             Master JavaScript & Frontend Engineering Interviews
@@ -96,9 +96,6 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4 mb-8">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400 mb-2">
-              <FaBook className="w-3.5 h-3.5" /> javascript.info Style
-            </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 dark:text-white">
               The JavaScript Interview Masterbook
             </h2>
@@ -145,9 +142,6 @@ export default function HomePage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4 mb-8">
           <div>
-            <div className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-orange-600 dark:text-orange-400 mb-2">
-              <FaLaptopCode className="w-3.5 h-3.5" /> learnersbucket.com Style
-            </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-neutral-900 dark:text-white">
               Company-Tagged Machine Coding & SDE Sets
             </h2>
