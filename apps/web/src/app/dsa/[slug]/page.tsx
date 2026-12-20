@@ -7,9 +7,9 @@ import { GitHubSourceLink } from '@/components/GitHubSourceLink';
 import { MonacoRunner } from '@/components/MonacoRunner';
 
 interface PageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export async function generateStaticParams() {
@@ -20,7 +20,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps) {
-  const problem = getDsaProblemBySlug(params.slug);
+  const { slug } = await params;
+  const problem = getDsaProblemBySlug(slug);
   if (!problem) return { title: 'Problem Not Found' };
   return {
     title: `${problem.title} (Striver DSA in JS) | JavaScript Lab`,
@@ -30,8 +31,9 @@ export async function generateMetadata({ params }: PageProps) {
   };
 }
 
-export default function SingleDsaPage({ params }: PageProps) {
-  const problem = getDsaProblemBySlug(params.slug);
+export default async function SingleDsaPage({ params }: PageProps) {
+  const { slug } = await params;
+  const problem = getDsaProblemBySlug(slug);
 
   if (!problem) {
     notFound();

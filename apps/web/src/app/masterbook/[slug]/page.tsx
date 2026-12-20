@@ -8,9 +8,9 @@ import { GitHubSourceLink } from '@/components/GitHubSourceLink';
 import { MonacoRunner } from '@/components/MonacoRunner';
 
 interface PageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export async function generateStaticParams() {
@@ -21,7 +21,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps) {
-  const chapter = getMasterbookChapterBySlug(params.slug);
+  const { slug } = await params;
+  const chapter = getMasterbookChapterBySlug(slug);
   if (!chapter) return { title: 'Chapter Not Found' };
   return {
     title: `${chapter.title} - Masterbook | JavaScript Lab`,
@@ -29,9 +30,10 @@ export async function generateMetadata({ params }: PageProps) {
   };
 }
 
-export default function MasterbookChapterPage({ params }: PageProps) {
+export default async function MasterbookChapterPage({ params }: PageProps) {
+  const { slug } = await params;
   const allChapters = getMasterbookChapters();
-  const chapter = getMasterbookChapterBySlug(params.slug);
+  const chapter = getMasterbookChapterBySlug(slug);
 
   if (!chapter) {
     notFound();

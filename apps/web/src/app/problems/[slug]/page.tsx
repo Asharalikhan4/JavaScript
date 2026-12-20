@@ -8,9 +8,9 @@ import { GitHubSourceLink } from '@/components/GitHubSourceLink';
 import { MonacoRunner } from '@/components/MonacoRunner';
 
 interface PageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export async function generateStaticParams() {
@@ -21,7 +21,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps) {
-  const problem = getProblemBySlug(params.slug);
+  const { slug } = await params;
+  const problem = getProblemBySlug(slug);
   if (!problem) return { title: 'Problem Not Found' };
   return {
     title: `${problem.title} | JavaScript Lab`,
@@ -31,8 +32,9 @@ export async function generateMetadata({ params }: PageProps) {
   };
 }
 
-export default function SingleProblemPage({ params }: PageProps) {
-  const problem = getProblemBySlug(params.slug);
+export default async function SingleProblemPage({ params }: PageProps) {
+  const { slug } = await params;
+  const problem = getProblemBySlug(slug);
 
   if (!problem) {
     notFound();

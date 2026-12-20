@@ -7,9 +7,9 @@ import { renderMarkdown } from '@/lib/markdown';
 import { GitHubSourceLink } from '@/components/GitHubSourceLink';
 
 interface PageProps {
-  params: {
+  params: Promise<{
     slug: string;
-  };
+  }>;
 }
 
 export async function generateStaticParams() {
@@ -20,7 +20,8 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps) {
-  const topic = getQuickRevisionBySlug(params.slug);
+  const { slug } = await params;
+  const topic = getQuickRevisionBySlug(slug);
   if (!topic) return { title: 'Topic Not Found' };
   return {
     title: `${topic.title} - Quick Revision | JavaScript Lab`,
@@ -28,8 +29,9 @@ export async function generateMetadata({ params }: PageProps) {
   };
 }
 
-export default function SingleQuickRevisionPage({ params }: PageProps) {
-  const topic = getQuickRevisionBySlug(params.slug);
+export default async function SingleQuickRevisionPage({ params }: PageProps) {
+  const { slug } = await params;
+  const topic = getQuickRevisionBySlug(slug);
 
   if (!topic) {
     notFound();
