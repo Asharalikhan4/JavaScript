@@ -1,61 +1,61 @@
+# JavaScript Lab
 
-# Welcome to JavaScript+Typescript World
+Most JS prep repos are just a graveyard of copy-pasted markdown files. This one compiles raw interview notes, company-tagged SDE1/SDE2 machine-coding rounds, and Striver's A2Z DSA sheet in JavaScript into a statically generated Next.js app with an embedded Monaco runner.
 
-- This repo contains JavaScript+Typescript notes.
-- For the JavaScript, check the JavaScript folder in the root folder.
-- For the TypeScript, check the TypeScript folder in the root folder.
-- website folder contain website code which you see if you click this [link](https://javascript-and-typescript.vercel.app/).
-- app folder contains all the codes which you see when you install our app.
+Live: [javascript-and-typescript.vercel.app](https://javascript-and-typescript.vercel.app/)
 
-## Project Setup
+---
 
-### Web Setup
+## What's Inside
+
+- **`/theory`** — Core JS internals, **33** Masterbook deep-dives (`JavaScript Interview Masterbook`), and **10** `QuickRevision` sheets for last-minute interview prep.
+- **`/practice`** — **67** real interview problems & implementations including company sets (**ThoughtSpot SDE2**, **Zeta SDE1**, **Birdeye SSE**, **Abhibus SDE2**), SDE1/SDE2 problem sets, and the *JavaScript Interview Guide Book*.
+- **`/dsa`** — **67** DSA solutions in JavaScript covering **Striver's A2Z Sheet**, core data structures, and algorithms.
+- **`/apps/web`** — Next.js 16 + TypeScript + Tailwind + Monaco Editor web app (`185` statically generated routes: `/masterbook`, `/problems`, `/dsa`, `/quick-revision`, and `/playground`).
+- **`/scripts/sync-content.mjs`** — Parses the raw `.md` / `.js` files from `theory/`, `practice/`, and `dsa/` into structured JSON under `content/` so the web app stays zero-DB and instant.
+
+---
+
+## Local Setup
+
+Requires **Node.js >= 18**.
+
 ```bash
-// make sure you have node version >= 18
-check using node --version
-
 git clone https://github.com/Asharalikhan4/JavaScript.git
-
-git checkout website
-
-npm i
-
+cd JavaScript
+npm install
 npm run dev
 ```
 
+Other workspace scripts:
 
-## Contributions
-- This is an open source project.
-- Tech Stack for website:
-
-        0. Typescript
-        1. Next.js
-        2. React.js
-        3. Tailwind-Css
-        4. React Icons
-        5. React Syntax Highlighter
-
-- This repo contains 5 active branches:
-
-        0. master
-        1. javascript
-        2. typescript
-        3. website
-        4. app
-
-- For contributions, Check issue section or suggest the changes you want, Create a branch from where you want to contribute and make a pull request. for ex:
 ```bash
-  // suppose you want to contribute
-
-  create a new branch from website branch
-
-  git checkout website
-
-  git checkout -b your-branch-name
-
-  add your changes, commit them and push 
-
-  git push origin your-branch-name
-
-  then create a pull request
+npm run sync:content   # Rebuild content/*.json after adding/editing notes or problems
+npm run build          # Production build (apps/web)
+npm run lint           # Run ESLint across apps/web
 ```
+
+---
+
+## Stack
+
+- **Framework:** Next.js 16 (App Router, SSG) + React 18 + TypeScript
+- **Styling:** Tailwind CSS
+- **Editor & Rendering:** `@monaco-editor/react`, `marked`, `highlight.js`, `gray-matter`
+
+---
+
+## Contributing
+
+Add or fix a problem, clean up an explanation, or wire up a new feature in `apps/web`:
+
+```bash
+git checkout -b fix/your-topic
+# if you touched theory/, practice/, or dsa/, run:
+npm run sync:content
+git add .
+git commit -m "feat: add <topic or problem>"
+git push origin fix/your-topic
+```
+
+Open a PR and you're in.
