@@ -11,5 +11,8 @@
     "start": "npm run start --workspace=apps/web",
     "lint": "npm run lint --workspace=apps/web",
     "sync:content": "node scripts/sync-content.mjs"
+  },
+  "overrides": {
+    "dompurify": "^3.5.1"
   }
 }
